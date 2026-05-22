@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: employee-management-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/app.py
+    healthCheckPath: /api/employees
+    envVars:
+      - key: PORT
+        value: 10000

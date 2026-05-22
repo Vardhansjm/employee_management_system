@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Administrator Console</p>
+                <h1>Employee Management System</h1>
+            </div>
+            <div class="stat-tile" aria-live="polite">
+                <span id="employeeCount">0</span>
+                <small>Employees</small>
+            </div>
+        </header>
+
+        <section class="workspace">
+            <form id="employeeForm" class="employee-form" novalidate>
+                <div class="form-heading">
+                    <h2 id="formTitle">Add Employee</h2>
+                    <button type="button" id="clearButton" class="ghost-button">Clear</button>
+                </div>
+
+                <input type="hidden" id="employeeId">
+
+                <label>
+                    First Name
+                    <input id="firstName" name="first_name" type="text" autocomplete="given-name" required>
+                </label>
+
+                <label>
+                    Last Name
+                    <input id="lastName" name="last_name" type="text" autocomplete="family-name" required>
+                </label>
+
+                <label>
+                    Department
+                    <select id="department" name="department" required>
+                        <option value="">Select department</option>
+                        <option>Engineering</option>
+                        <option>Human Resources</option>
+                        <option>Finance</option>
+                        <option>Sales</option>
+                        <option>Operations</option>
+                        <option>Support</option>
+                    </select>
+                </label>
+
+                <label>
+                    Salary
+                    <input id="salary" name="salary" type="text" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required>
+                </label>
+
+                <label>
+                    Email
+                    <input id="email" name="email" type="text" inputmode="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
+                </label>
+
+                <label>
+                    Phone Number
+                    <input id="phoneNumber" name="phone_number" type="text" inputmode="tel" autocomplete="tel" pattern="[0-9+\-()\s.]{7,20}" required>
+                </label>
+
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                <button type="submit" id="submitButton" class="primary-button">Add Employee</button>
+            </form>
+
+            <section class="employee-panel">
+                <div class="panel-toolbar">
+                    <h2>Employee Records</h2>
+                    <label class="search-box">
+                        <span>Search</span>
+                        <input id="searchInput" type="search" placeholder="Name, department, email, phone">
+                    </label>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody"></tbody>
+                    </table>
+                    <p id="emptyState" class="empty-state">No employee records found.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
